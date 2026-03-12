@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <title>Эволюция AI-презентаций: 3 уровня мастерства</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Reveal core from CDN (no theme) -->
+    <link rel="stylesheet" href="https://unpkg.com/reveal.js/dist/reveal.css" />
+
+    <style>
+      :root {
+        /* light / dark from _SYSTEM_PROMPT.md */
+        --bg-canvas: #e6e6e6;
+        --bg-primary: #6f88a6;
+        --bg-dark: #0b0f14;
+        --bg-dark-surface: #111824;
+        --stroke: rgba(255, 255, 255, 0.08);
+
+        --text-primary: #ecf2f9;
+        --text-secondary: rgba(236, 242, 249, 0.68);
+        --text-muted: rgba(236, 242, 249, 0.46);
+        --text-on-light: #f6faff;
+        --text-on-light-secondary: rgba(246, 250, 255, 0.7);
+
+        --accent: #cfff2e;
+
+        --shadow-soft: 0 18px 55px rgba(0, 0, 0, 0.3);
+        --shadow-soft-2: 0 10px 30px rgba(10, 25, 45, 0.18);
+      }
+
+      body,
+      html,
+      .reveal-viewport,
+      .reveal {
+        background-color: var(--bg-canvas) !important;
+        color: var(--text-primary);
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'SF Pro Text',
+          'Inter', 'Segoe UI', sans-serif;
+      }
+
+      .reveal {
+        font-size: 20px;
+      }
+
+      .reveal .slides {
+        text-align: left;
+      }
+
+      .slide {
+        width: 100%;
+        height: 100%;
+        padding: 56px 64px;
+        box-sizing: border-box;
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        gap: 36px;
+        border-radius: 28px;
+      }
+
+      .slide.is-light {
+        background: var(--bg-primary);
+        box-shadow: var(--shadow-soft-2);
+        color: var(--text-on-light);
+      }
+
+      .slide.is-dark {
+        background: var(--bg-dark);
+        box-shadow: var(--shadow-soft);
+        color: var(--text-primary);
+      }
+
+      .slide__title-block {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 18px;
+      }
+
+      .slide__kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .slide__kicker-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 999px;
+        background: var(--accent);
+      }
+
+      .slide__title {
+        font-weight: 800;
+        font-size: 2.7rem;
+        line-height: 1.08;
+        letter-spacing: -0.02em;
+        margin: 0;
+      }
+
+      .slide__subtitle {
+        margin: 0;
+        font-size: 1.05rem;
+        line-height: 1.55;
+        color: var(--text-secondary);
+      }
+
+      .slide.is-light .slide__subtitle {
+        color: var(--text-on-light-secondary);
+      }
+
+      .slide__section-number {
+        font-size: 5.5rem;
+        font-weight: 800;
+        color: var(--accent);
+        letter-spacing: -0.06em;
+        align-self: flex-start;
+        justify-self: flex-end;
+        opacity: 0.9;
+      }
+
+      .slide__content {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        align-self: center;
+      }
+
+      .card {
+        background: var(--bg-dark-surface);
+        border-radius: 22px;
+        padding: 24px 26px;
+        border: 1px solid var(--stroke);
+        box-shadow: var(--shadow-soft);
+      }
+
+      .slide.is-light .card {
+        background: rgba(7, 13, 22, 0.4);
+      }
+
+      .card__title {
+        font-size: 1rem;
+        font-weight: 700;
+        margin: 0 0 6px;
+      }
+
+      .card__text {
+        margin: 0;
+        font-size: 0.95rem;
+        line-height: 1.55;
+        color: var(--text-secondary);
+      }
+
+      .slide.is-light .card__text {
+        color: var(--text-on-light-secondary);
+      }
+
+      .bullets {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .bullets li {
+        position: relative;
+        padding-left: 18px;
+        font-size: 0.95rem;
+        line-height: 1.55;
+      }
+
+      .bullets li::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0.6em;
+        width: 6px;
+        height: 6px;
+        border-radius: 999px;
+        background: var(--accent);
+      }
+
+      .slide__columns-2 {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 18px;
+      }
+
+      .chip {
+        background: rgba(207, 255, 46, 0.14);
+        color: var(--text-primary);
+        border: 1px solid rgba(207, 255, 46, 0.22);
+        border-radius: 999px;
+        padding: 8px 14px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .badge {
+        width: 32px;
+        height: 32px;
+        border-radius: 999px;
+        background: var(--accent);
+        color: #0b0f14;
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+        font-size: 0.85rem;
+      }
+
+      .note-muted {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+      }
+
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+          'Liberation Mono', 'Courier New', monospace;
+        font-size: 0.92em;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="reveal">
+      <div class="slides">
+        <!-- Слайд 1: вступление -->
+        <section>
+          <div class="slide is-light">
+            <div class="slide__title-block">
+              <div class="slide__kicker fragment fade-up" data-fragment-index="0">
+                <span class="slide__kicker-dot"></span>
+                <span>AI-презентации · Введение</span>
+              </div>
+              <h1 class="slide__title fragment fade-up" data-fragment-index="1">
+                Эволюция AI-презентаций:<br />3 уровня мастерства
+              </h1>
+              <p class="slide__subtitle fragment fade-up" data-fragment-index="2">
+                Все делают презентации в Gamma. Шаблоны приелись, узнаются за секунду
+                и выглядят дешево. Мы покажем три ступени эволюции работы с ИИ.
+              </p>
+              <div class="chip fragment fade-up" data-fragment-index="3">
+                <span class="badge">3</span>
+                системных промпта спрятаны в описании
+              </div>
+              <p class="note-muted fragment fade-up" data-fragment-index="4">
+                Они превратят ваш ChatGPT в топового арт-директора.
+              </p>
+            </div>
+            <div class="slide__content">
+              <div class="card fragment fade-up" data-fragment-index="5">
+                <p class="card__title">Три уровня</p>
+                <ul class="bullets card__text">
+                  <li>Новые умные коробки — быстрый, но хитрый результат.</li>
+                  <li>Агентский 3D-рендер — слайды-картинки голливудского качества.</li>
+                  <li>Режим Архитектора — HTML-презентации через Reveal.js и код.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Слайд 2: Уровень 1 -->
+        <section>
+          <div class="slide is-dark">
+            <div class="slide__title-block">
+              <div class="slide__kicker">
+                <span class="slide__kicker-dot"></span><span>Уровень 1</span>
+              </div>
+              <h2 class="slide__title">Умные коробки</h2>
+              <p class="slide__subtitle">
+                Обзор сервисов, которые сегодня превосходят старую Gamma.
+              </p>
+            </div>
+            <div class="slide__content">
+              <div class="slide__columns-2">
+                <div class="card fragment fade-up" data-fragment-index="0">
+                  <p class="card__title">Skywork AI</p>
+                  <p class="card__text">
+                    Фокус на глубокий поиск. Нейросеть сама ищет реальные данные
+                    и ставит кликабельные ссылки на источники — идеально для бизнеса.
+                  </p>
+                </div>
+                <div class="card fragment fade-up" data-fragment-index="1">
+                  <p class="card__title">Genspark</p>
+                  <p class="card__text">
+                    Отрисовка графиков и диаграмм (включая диаграмму Ганта)
+                    нативными фигурами, которые можно кликать и редактировать.
+                  </p>
+                </div>
+              </div>
+              <div class="slide__columns-2">
+                <div class="card fragment fade-up" data-fragment-index="2">
+                  <p class="card__title">NotebookLM</p>
+                  <p class="card__text">
+                    Лучшее решение для генерации презентаций из объёмных PDF-отчётов.
+                    Плюс лайфхак: удаление водяного знака Google одним кликом
+                    через расширение-ластик.
+                  </p>
+                </div>
+                <div class="card fragment fade-up" data-fragment-index="3">
+                  <p class="card__title">Claude в PowerPoint</p>
+                  <p class="card__text">
+                    Корпоративная интеграция: ИИ переписывает и переделывает
+                    слайды прямо внутри привычного интерфейса PPT.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="slide__section-number">01</div>
+          </div>
+        </section>
+
+        <!-- Слайд 3: Уровень 2 -->
+        <section>
+          <div class="slide is-light">
+            <div class="slide__title-block">
+              <div class="slide__kicker">
+                <span class="slide__kicker-dot"></span><span>Уровень 2</span>
+              </div>
+              <h2 class="slide__title">Агентский 3D-рендер</h2>
+              <p class="slide__subtitle">
+                Отказ от классической верстки — каждый слайд как 3D-картина
+                с вписанным текстом без ошибок.
+              </p>
+            </div>
+            <div class="slide__content">
+              <div class="card fragment fade-up" data-fragment-index="0">
+                <p class="card__title">Среда общения (Мозг)</p>
+                <p class="card__text">
+                  Открываем ChatGPT или Claude, загружаем навык Арт-Директора.
+                  Скриншот стиля с Behance → XML-карточка стиля → промпты
+                  под ваш текст на английском.
+                </p>
+              </div>
+              <div class="card fragment fade-up" data-fragment-index="1">
+                <p class="card__title">Среда генерации (Руки)</p>
+                <p class="card__text">
+                  Вставляем промпты во Freepik или Midjourney. Получаем сочные
+                  3D-слайды с вашим текстом.
+                </p>
+              </div>
+              <div class="card fragment fade-up" data-fragment-index="2">
+                <p class="card__title">Вау-эффект</p>
+                <p class="card__text">
+                  Берём два сгенерированных слайда, загружаем в видео-генератор
+                  и делаем трёхсекундный 3D-переход. В PowerPoint это выглядит
+                  на миллион долларов.
+                </p>
+              </div>
+            </div>
+            <div class="slide__section-number">02</div>
+          </div>
+        </section>
+
+        <!-- Слайд 4: Уровень 3 -->
+        <section>
+          <div class="slide is-dark">
+            <div class="slide__title-block">
+              <div class="slide__kicker">
+                <span class="slide__kicker-dot"></span><span>Уровень 3</span>
+              </div>
+              <h2 class="slide__title">Режим Архитектора</h2>
+              <p class="slide__subtitle">
+                Разделение контента и дизайна. Лёгкие HTML-презентации
+                на базе Reveal.js без знания программирования.
+              </p>
+            </div>
+            <div class="slide__content">
+              <div class="slide__columns-2">
+                <div class="card fragment fade-up" data-fragment-index="0">
+                  <p class="card__title">Среда общения (Мозг)</p>
+                  <ul class="bullets card__text">
+                    <li>Подарок 1 (Распаковщик): вопросы → правила под брендбук.</li>
+                    <li>Подарок 2 (Дешифратор): скриншот → CSS, цвета и отступы → файл стиля.</li>
+                  </ul>
+                </div>
+                <div class="card fragment fade-up" data-fragment-index="1">
+                  <p class="card__title">Среда разработки (Руки)</p>
+                  <p class="card__text">
+                    Открываем Cursor, создаём папку, кладём туда текст и правила.
+                    Одна фраза: «Собери index.html по строгим правилам стиля» —
+                    и редактор пишет рабочий код.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="slide__section-number">03</div>
+          </div>
+        </section>
+
+        <!-- Слайд 5: Публикация -->
+        <section>
+          <div class="slide is-light">
+            <div class="slide__title-block">
+              <div class="slide__kicker">
+                <span class="slide__kicker-dot"></span><span>Публикация</span>
+              </div>
+              <h2 class="slide__title">Публикация в один клик</h2>
+              <p class="slide__subtitle">
+                Как поделиться HTML-презентацией с клиентом, чтобы это выглядело дорого.
+              </p>
+            </div>
+            <div class="slide__content">
+              <div class="card fragment fade-up" data-fragment-index="0">
+                <ul class="bullets card__text">
+                  <li>Создаём бесплатный репозиторий на GitHub.</li>
+                  <li>Перетаскиваем в него файл <code>index.html</code>.</li>
+                  <li>
+                    Включаем GitHub Pages и получаем красивую публичную ссылку,
+                    которая работает навсегда и открывается на любом устройстве.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Слайд 6: Заключение -->
+        <section>
+          <div class="slide is-dark">
+            <div class="slide__title-block">
+              <div class="slide__kicker">
+                <span class="slide__kicker-dot"></span><span>Заключение</span>
+              </div>
+              <h2 class="slide__title">Что дальше</h2>
+              <p class="slide__subtitle">
+                База работает в Cursor и ChatGPT. Для максимального результата
+                можно добавить связку Antigravity и Gemini для дизайна —
+                логика работы с промптами останется той же.
+              </p>
+            </div>
+            <div class="slide__content">
+              <div class="card fragment fade-up" data-fragment-index="0">
+                <p class="card__title">Призыв к действию</p>
+                <ul class="bullets card__text">
+                  <li>
+                    Все три мастер-промпта (3D-рендер, Распаковщик и Дешифратор)
+                    лежат в одном архиве по ссылке в описании.
+                  </li>
+                  <li>Забирайте, внедряйте и докручивайте под свой бренд.</li>
+                  <li>Подписывайтесь и напишите, какой уровень впечатлил сильнее всего.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="slide__section-number">04</div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <script src="https://unpkg.com/reveal.js/dist/reveal.js"></script>
+    <script>
+      Reveal.initialize({
+        hash: true,
+        transition: 'fade',
+        backgroundTransition: 'fade'
+      });
+    </script>
+  </body>
+</html>
+
